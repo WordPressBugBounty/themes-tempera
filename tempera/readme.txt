@@ -4,9 +4,9 @@ Copyright 2013-2026 Cryout Creations
 
 Author: Cryout Creations
 Requires at least: 4.2
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Donate link: https://www.cryoutcreations.eu/donate/
@@ -109,6 +109,19 @@ For current translation contributors, see https://translate.wordpress.org/projec
 
 
 == Changelog ==
+
+= 1.8.5 =
+
+* **Updating the theme as soon as possible is strongly recommended**
+* Fixed security vulnerability in unused leftover code - reported by 0xzenko (RedDelta Labs) to Patchstack
+* Added direct access checks on all theme files
+* Added division-by-zero protection on PHP 8 for invalid presentation page columns count
+* Fixed main navigation sub-menus arrow slightly misaligned on high-DPI screens
+* Fixed logo image missing on theme's customizer panel
+* Improved escaping in presentation page slider and columns
+* Improved permissions check on theme's settings page
+* Removed bundled translation files as translations are available through WordPress.org
+* Tested compatibility with PHP 8.4 and WordPress 7.2
 
 = 1.8.4 =
 * Fixed '_load_textdomain_just_in_time() was called incorrectly' notice introduced by WordPress 6.7
@@ -475,7 +488,7 @@ For current translation contributors, see https://translate.wordpress.org/projec
 * finally fixed presentation page "More Posts" button
 * fixed a weird save issue affecting only some servers caused by an apostrophe in the sample in custom footer text (thank to Gordon and Bembis for helping us with the test environment)
 * fixed wp.media issue
-* corrected title tag code to adhere to latest Wordpress rules
+* corrected title tag code to adhere to latest WordPress rules
 * removed meta template tag
 * removed leftover meta author tag
 * replaced wp_convert_bytes_to_hr() (deprecated) with size_format()

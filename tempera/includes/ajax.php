@@ -1,4 +1,5 @@
 <?php 
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * PP ajax functionality
  * since tempera 0.9.8

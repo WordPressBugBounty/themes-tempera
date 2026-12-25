@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  *
  * Learn more: http://codex.wordpress.org/Post_Formats

@@ -1,4 +1,5 @@
 <?php /*
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 Template Name: Category page with intro
 */ ?>
 

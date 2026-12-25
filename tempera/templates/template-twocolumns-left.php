@@ -1,4 +1,5 @@
 <?php /*
+if ( ! defined( 'ABSPATH' ) ) { exit; }
  * Template Name: Two columns, Sidebar on the Left
  *
  * @package Cryout Creations

@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * The template for displaying posts in the Aside Post Format on index and archive pages
  *

@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 ////////// MASTER CUSTOM STYLE FUNCTION //////////
 
 function tempera_body_classes($classes) {
@@ -425,9 +426,7 @@ function tempera_customjs() {
 	var cryout_global_content_width = <?php echo $temperas['tempera_sidewidth'] ?>;
 	var cryout_toTop_offset = <?php echo ($temperas['tempera_sidewidth']+$temperas['tempera_sidebar']) ?>;
 	<?php if (is_rtl()) { ?>var cryout_toTop_offset = <?php echo ($temperas['tempera_sidewidth']+$temperas['tempera_sidebar']) ?>;<?php } ?>
-	<?php if ($temperas['tempera_customjs'] != "") { ?>
-		<?php echo htmlspecialchars_decode( $temperas['tempera_customjs'], ENT_QUOTES ); ?>
-	<?php } ?>
+	<?php // tempera_customjs output disabled in 1.8.5 - option left in the settings page for retrieval of existing custom code ?>
 	</script> <?php
 } // tempera_customjs()
 

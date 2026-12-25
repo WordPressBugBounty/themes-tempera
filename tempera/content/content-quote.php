@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * The default template for displaying posts in the Quote Post Format on index and archive pages
  *

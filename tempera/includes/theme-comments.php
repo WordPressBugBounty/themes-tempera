@@ -1,4 +1,5 @@
 <?php /*
+if ( ! defined( 'ABSPATH' ) ) { exit; }
  * Comments related functions - comments.php
  *
  * @package tempera

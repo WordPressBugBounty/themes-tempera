@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * Frontpage generation functions
  * Creates the slider, the columns, the titles and the extra text
@@ -161,15 +162,15 @@ function tempera_ppslider() {
 		<div id="slider" class="nivoSlider">
 		<?php foreach($slides as $id=>$slide) {
 				if($slide['image']): ?>
-				<a href='<?php echo ($slide['link']?$slide['link']:'#'); ?>'>
-					 <img src='<?php echo $slide['image']; ?>' data-thumb='<?php echo $slide['image']; ?>' alt="<?php echo ($slide['title']?esc_attr( $slide['title'] ) : ''); ?>" <?php if ($slide['title'] || $slide['text']): ?> title="#caption<?php echo $id;?>" <?php endif; ?> />
+				<a href='<?php echo ($slide['link']?esc_url( $slide['link'] ):'#'); ?>'>
+					 <img src='<?php echo esc_url( $slide['image'] ); ?>' data-thumb='<?php echo esc_url( $slide['image'] ); ?>' alt="<?php echo ($slide['title']?esc_attr( $slide['title'] ) : ''); ?>" <?php if ($slide['title'] || $slide['text']): ?> title="#caption<?php echo esc_attr( $id ); ?>" <?php endif; ?> />
 				</a><?php endif; ?>
 		<?php }; ?>
 		</div>
 		<?php foreach($slides as $id=>$slide) { ?>
-				<div id="caption<?php echo $id;?>" class="nivo-html-caption">
-					<?php echo (strlen($slide['title'])>0?'<h2>'.$slide['title'].'</h2>':'');
-						  echo (strlen($slide['text'])>0?'<div class="slide-text">'.$slide['text'].'</div>':''); ?>
+				<div id="caption<?php echo esc_attr( $id ); ?>" class="nivo-html-caption">
+					<?php echo (strlen($slide['title'])>0?'<h2>'.esc_html( $slide['title'] ).'</h2>':'');
+						  echo (strlen($slide['text'])>0?'<div class="slide-text">'.wp_kses_post( $slide['text'] ).'</div>':''); ?>
 				</div>
 		<?php }; ?>
 	</div>
@@ -258,8 +259,9 @@ function tempera_columns($columns,$nr_columns,$readmore){
 	$counter=0;
 	global $temperas;
     extract($temperas);
+	$nr_columns = max( 1, intval( $nr_columns ) ); // avoid DivisionByZeroError on PHP 8+
 	?>
-	<div id="front-columns" class="pp-columns<?php echo $nr_columns; ?>">
+	<div id="front-columns" class="pp-columns<?php echo intval( $nr_columns ); ?>">
 		<?php
 		foreach($columns as $column) {
 			if($column['image']) :

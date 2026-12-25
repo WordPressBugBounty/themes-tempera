@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * Contains methods for customizing the theme customization screen.
  * @since Tempera 1.2.4
@@ -104,7 +105,8 @@ class Cryout_Customizer {
 		$wp_customize->add_section( 'cryoutspecial-about-theme', array(
 			'priority'       => 10,
 			'title'          => sprintf( __( 'About %s', 'tempera' ), ucwords(_CRYOUT_THEME_NAME) ),
-			'description'    => sprintf( __( '%1$s Theme by %2$s', 'tempera' ), ucwords(_CRYOUT_THEME_NAME), 'Cryout Creations' ),
+			'description'    => '<img src="' . esc_url( get_template_directory_uri() . '/admin/images/' . esc_attr( strtolower(_CRYOUT_THEME_NAME) ) . '-logo.png' ) . '" alt="' . esc_attr( ucwords(_CRYOUT_THEME_NAME) ) . '" class="theme-logo" /><span class="theme-ident">' . 
+								sprintf( __( '%1$s Theme v%2$s by %3$s', 'tempera' ), ucwords(_CRYOUT_THEME_NAME),  esc_html( wp_get_theme()->get( 'Version' ) ), 'Cryout Creations' ) . '<span>',
 		) );
 
 		foreach (self::$cryout_customizer['info_settings'] as $iid => $info):

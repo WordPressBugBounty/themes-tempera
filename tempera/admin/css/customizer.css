@@ -18,7 +18,14 @@
 }
 
 /* theme logo in about section */
-#accordion-section-cryoutspecial-about-theme > .accordion-section-title::before,
+#sub-accordion-section-cryoutspecial-about-theme .description img.theme-logo {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin-bottom: 8px;
+}
+
+/* #accordion-section-cryoutspecial-about-theme > .accordion-section-title::before,
 #accordion-panel-cryoutspecial-about-theme > .accordion-section-title::before {
 	background: url(../../admin/images/logo-customizer.png) center right no-repeat;
     content: "";
@@ -27,4 +34,6 @@
     right: 40px;
     top: 11px;
     min-width: 35%;
-}
+} */
+
+

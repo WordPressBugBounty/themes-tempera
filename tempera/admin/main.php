@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 // Frontend
 require_once(get_template_directory() . "/admin/defaults.php");					// default options
@@ -220,7 +221,8 @@ function tempera_init_fn(){
 	add_settings_field('tempera_editorstyle', __('Editor Styling','tempera') , 'cryout_setting_editorstyle_fn', 'tempera-page', 'misc_section');
 	add_settings_field('tempera_copyright', __('Custom Footer Text','tempera') , 'cryout_setting_copyright_fn', 'tempera-page', 'misc_section');
 	add_settings_field('tempera_customcss', __('Custom CSS','tempera') , 'cryout_setting_customcss_fn', 'tempera-page', 'misc_section');
-	add_settings_field('tempera_customjs', __('Custom JavaScript','tempera') , 'cryout_setting_customjs_fn', 'tempera-page', 'misc_section');
+	// custom js disabled @tempera 1.8.5
+	if (!empty($temperas['tempera_customjs'])) add_settings_field('tempera_customjs', __('Custom JavaScript','tempera') , 'cryout_setting_customjs_fn', 'tempera-page', 'misc_section');
 
 	do_action('tempera_post_settings_fields');
 
@@ -234,12 +236,12 @@ function tempera_theme_settings_placeholder() {
 ?>
    <div id="tempera-settings-placeholder">
 		<h3>Where are the theme settings?</h3>
-		<p>According to the <a href="https://make.wordpress.org/themes/2015/04/21/this-weeks-meeting-important-information-regarding-theme-options/" target="_blank">Wordpress Theme Review Guidelines</a>, starting with Tempera v1.2 we had to remove the settings page from the theme and transfer all the settings to the <a href="http://codex.wordpress.org/Appearance_Customize_Screen" target="_blank">Customizer</a> interface.</p>
+		<p>According to the <a href="https://make.wordpress.org/themes/2015/04/21/this-weeks-meeting-important-information-regarding-theme-options/" target="_blank">WordPress Theme Review Guidelines</a>, starting with Tempera v1.2 we had to remove the settings page from the theme and transfer all the settings to the <a href="https://codex.wordpress.org/Appearance_Customize_Screen" target="_blank">Customizer</a> interface.</p>
 		<p>However, we feel that the Customizer interface does not provide the right medium (in space of terms and usability) for our existing theme options. We've created our settings with a certain layout that is not really compatible with the Customizer interface.</p>
 		<p>As an alternative solution that allows us to keep updating and improving our theme we have moved the settings functionality to the separate <a href="https://wordpress.org/plugins/cryout-theme-settings/" target="_blank">Cryout Serious Theme Settings</a> plugin. To restore the theme settings page to previous functionality, all you need to do is install this free plugin with a couple of clicks.</p>
 		<h3>How do I restore the settings?</h3>
 		<p><strong>Navigate <a href="themes.php?page=tempera-extra-plugins">to this page</a> to install and activate the Cryout Serious Theme Settings plugin, then return here to find the settings page in all its past glory.</strong></p>
-		<p>The plugin is compatible with all our themes that are affected by this change and only needs to be installed once.</p>
+		<p>The plugin is compatible with all our themes that are affected by this change and only needs to be installed once per site.</p>
    </div>
 <?php
 	endif;
@@ -247,6 +249,11 @@ function tempera_theme_settings_placeholder() {
 
  // Display the admin options page
 function tempera_page_fn() {
+ // Capability check must run before any POST/action handling.
+ // The import/preset handlers themselves live in the companion Cryout Serious Theme Settings plugin
+ if (!current_user_can('edit_theme_options'))  {
+    wp_die( __('Sorry, but you do not have sufficient permissions to access this page.','tempera') );
+  }
  // Load the import form page if the import button has been pressed
 	if (isset($_POST['tempera_import'])) {
 		tempera_import_form();
@@ -266,9 +273,7 @@ function tempera_page_fn() {
 	}
 
 
- if (!current_user_can('edit_theme_options'))  {
-    wp_die( __('Sorry, but you do not have sufficient permissions to access this page.','tempera') );
-  }?>
+?>
 
 
 <div class="wrap cryout-admin"><!-- Admin wrap page -->
@@ -353,11 +358,12 @@ jQuery(document).ready(function(){
 			coloursel(this);
 		});
 		/* warn about the old partially unsupported version */
-		jQuery("#jsAlert").after("<div class='updated fade' style='clear:left; font-size: 16px;'><p>Tempera has detected you are running an older version of Wordpress (jQuery) and will be running in compatibility mode. Some features may not work correctly. Consider updating your Wordpress to the latest version.</p></div>");
+		jQuery("#jsAlert").after("<div class='updated fade' style='clear:left; font-size: 16px;'><p>Tempera has detected you are running an older version of WordPress (jQuery) and will be running in compatibility mode. Some features may not work correctly. Consider updating your WordPress to the latest version.</p></div>");
 	}
 });
 jQuery('#jsAlert').hide();
 </script>
 
 <?php } // tempera_page_fn()
-?>
+
+// FIN

@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * Misc functions breadcrumbs / pagination / transient data /back to top button
  *
@@ -432,50 +433,6 @@ function tempera_copyright() {
 
 if ( $temperas['tempera_copyright'] != '' ) add_action( 'cryout_footer_hook', 'tempera_copyright', 11 );
 
-add_action( 'wp_ajax_nopriv_do_ajax', 'tempera_ajax_function' );
-add_action( 'wp_ajax_do_ajax', 'tempera_ajax_function' );
-
-if ( ! function_exists( 'tempera_ajax_function' ) ) :
-function tempera_ajax_function(){
-	ob_clean();
-
-   // the first part is a SWTICHBOARD that fires specific functions
-   // according to the value of Query Var 'fn'
-
-	switch($_REQUEST['fn']){
-		case 'get_latest_posts':
-			$output = tempera_ajax_get_latest_posts( $_REQUEST['count'], $_REQUEST['categName'] );
-		break;
-		default:
-			$output = 'No function specified, check your jQuery.ajax() call';
-		break;
-	}
-
-	// at this point, $output contains some sort of valuable data!
-	// Now, convert $output to JSON and echo it to the browser
-	// That way, we can recapture it with jQuery and run our success function
-
-	$output = json_encode($output);
-	if ( is_array($output) ) { print_r($output); }
-						else { echo $output; }
-	die;
-} // tempera_ajax_function()
-endif;
-
-if ( ! function_exists( 'tempera_ajax_get_latest_posts' ) ) :
-function tempera_ajax_get_latest_posts( $count, $categName ){
-	$testVar='';
-	// The Query
-	$the_query = new WP_Query( 'category_name=' . $categName);
-	// The Loop
-	if ( $the_query->have_posts() ) :
-		while ( $the_query->have_posts() ) : $the_query->the_post();
-			$testVar .= the_title("<option>","</option>",0);
-		endwhile;
-	endif;
-	return $testVar;
-} // tempera_ajax_get_latest_posts()
-endif;
 
 if ( ! function_exists( 'tempera_get_sidebar' ) ) :
 function tempera_get_sidebar() {

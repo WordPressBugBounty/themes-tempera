@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 // Callback functions
 
 // General suboptions description idly idling doing nothing
@@ -1312,7 +1313,6 @@ function cryout_setting_excerpttags_fn() {
 	echo ">";
 	foreach($items as $id=>$item) {
 		echo "<option value='$item'";
-		//if ('Enable' == $item) echo " disabled='disabled'"; 
 		selected($temperas['tempera_excerpttags'],$item);
 		echo ">$itemsare[$id]</option>";
 	}
@@ -1538,8 +1538,8 @@ function cryout_setting_customcss_fn() {
 // TEXTBOX - Name: tempera_settings[customjs]
 function cryout_setting_customjs_fn() {
 	global $temperas;
-	echo "<textarea id='tempera_customjs' name='tempera_settings[tempera_customjs]' rows='8' cols='70' type='textarea' >".esc_textarea(htmlspecialchars_decode($temperas['tempera_customjs']))." </textarea>";
-	echo "<div><small>".__("Insert your custom Javascript code here. (Google Analytics and any other forms of Analytic software).","tempera")."</small></div>";
+	echo "<textarea id='tempera_customjs' name='tempera_settings[tempera_customjs]' rows='8' cols='70' type='textarea' readonly='readonly'>".esc_textarea(htmlspecialchars_decode($temperas['tempera_customjs']))." </textarea>";
+	echo "<div><small>".__("This option has been disabled in Tempera 1.8.5. Retrieve your custom code from here and use a plugin instead.","tempera")."</small></div>";
 }
 function cryout_setting_iecompat_fn() {
 	global $temperas;

@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /**
  * The template for displaying a video in the Video Post Format on index and archive pages
  *

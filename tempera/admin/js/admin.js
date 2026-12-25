@@ -170,7 +170,7 @@ if (vercomp(jQuery.ui.version, '1.11.2')) {
 	jQuery('.form-table').wrap('<div>');
 	
 	if (jQuery( "#accordion h2" ).length > 0) {
-		/* wordpress 4.4+ changed headings to h2 */
+		/* wp 4.4+ changed headings to h2 */
 		jQuery( "#accordion" ).accordion({
 			header: 'h2',
 			heightStyle: "content",

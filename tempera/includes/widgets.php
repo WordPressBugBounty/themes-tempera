@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** 
  * PRESENTATION PAGE COLUMNS 
@@ -50,7 +51,7 @@ class ColumnsWidget extends WP_Widget
   } // update()
   
   function widget($args, $instance) { 
-	$tempera_nrcolumns = $this->temperas['tempera_nrcolumns']; // getting the number of columns setting
+	$tempera_nrcolumns = max( 1, intval( $this->temperas['tempera_nrcolumns'] ) ); // getting the number of columns setting; clamp to avoid DivisionByZeroError on PHP 8+
 	global $tempera_column_counter; // global counter for incrementing col count
 	$blank="";
 	if($instance['blank']) $blank="target='_blank'";

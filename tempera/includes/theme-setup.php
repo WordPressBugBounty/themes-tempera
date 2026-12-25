@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /*
  * Theme setup functions. Theme initialization, theme support , widgets , navigation
  *

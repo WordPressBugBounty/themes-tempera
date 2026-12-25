@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'tgmpa_register', 'cryout_settings_plugin' );
 

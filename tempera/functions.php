@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 /*
  * Functions file
  * Calls all other required files
@@ -9,7 +10,7 @@
 
 // variable for theme version
 define( '_CRYOUT_THEME_NAME', 'tempera' );
-define( '_CRYOUT_THEME_VERSION', '1.8.4' );
+define( '_CRYOUT_THEME_VERSION', '1.8.5' );
 
 require_once(get_template_directory() . "/admin/main.php"); 			  // Load necessary admin files
 
